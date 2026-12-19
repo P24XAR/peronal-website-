@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — Arnav Rajani</title>
+<meta name="description" content="Arnav Rajani — industrial designer in India. Packaging, furniture and spatial design, with a background in operations and finance at deeptech startups.">
+<meta property="og:title" content="Home — Arnav Rajani">
+<meta property="og:description" content="Arnav Rajani — industrial designer in India. Packaging, furniture and spatial design, with a background in operations and finance at deeptech startups.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0A09'/%3E%3Ctext x='32' y='41' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='300' letter-spacing='3' fill='%23F2F0EC' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
+.mut{color:#9A968F}.mut:hover{color:#F2F0EC}
+.row:hover{background:#141311}
+@media (max-width: 900px){.pgrid,.bgrid{grid-template-columns:1fr!important}.bgrid .span2{grid-column:auto!important}}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.05));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,0.2);box-shadow:inset 0 1px 0 rgba(255,255,255,0.38),inset 0 -1px 0 rgba(255,255,255,0.06),0 12px 32px rgba(0,0,0,0.35)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 80% at 18% 0%,rgba(255,255,255,0.22),rgba(255,255,255,0) 55%)}
+.lens{border-radius:999px;transition:background .35s ease,box-shadow .35s ease,color .35s ease}
+.lens:hover,.lens[aria-current]{background:rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.12);color:#FFFFFF}
+.zoom{overflow:hidden}.zoom>[data-picture-slot]{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pan:hover .zoom>[data-picture-slot],.tile:hover>[data-picture-slot]{transform:scale(1.045)}
+.tile>[data-picture-slot]{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;color:#FFFFFF;font-size:14px;font-weight:500;letter-spacing:0.01em;transition:background .35s ease,transform .35s ease}
+.gbtn:hover{background:linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0.09));color:#FFFFFF}
+@media (prefers-reduced-motion: reduce){.gbtn{transition:none}}
+@media (prefers-reduced-motion: reduce){.lens,.zoom>[data-picture-slot],.tile>[data-picture-slot]{transition:none}.pan:hover .zoom>[data-picture-slot],.tile:hover>[data-picture-slot]{transform:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="width: 100%; background: #0B0A09; color: #F2F0EC; font-family: Geist, Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; font-weight: 400">
+<sc-if value="{{introOn}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Intro" style="position: fixed; inset: 0; z-index: 50; background: #030303; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: {{introOpacity}}; transition: {{introTransition}}; pointer-events: {{introPointer}}">
+<p style="margin: 0 0 56px; font-weight: 300; font-size: 13px; letter-spacing: 0.9em; text-transform: uppercase; color: #9A968F; white-space: nowrap; opacity: {{introNameOpacity}}"><span style="margin-right: -0.9em">Arnav Rajani</span></p>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div aria-hidden="true" style="width: 240px; height: 1px; background: #262422; overflow: hidden"><div style="width: {{loadWidth}}; height: 1px; background: #F2F0EC"></div></div>
+<p role="status" style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #9A968F">LOADING {{loadPct}}</p>
+</div>
+</sc-if>
+<sc-if value="{{holdReady}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{holdLabel}}" onPointerDown="{{holdStart}}" onPointerUp="{{holdEnd}}" onPointerLeave="{{holdEnd}}" onPointerCancel="{{holdEnd}}" onKeyDown="{{holdKeyDown}}" onKeyUp="{{holdKeyUp}}" onContextMenu="{{noMenu}}" style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 28px; margin: -8px 0; background: none; border: 0; color: #F2F0EC; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent">
+<span aria-hidden="true" style="display: block; width: 240px; height: 1px; background: #262422; overflow: hidden"><span style="display: block; width: {{holdWidth}}; height: 1px; background: #F2F0EC"></span></span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: {{holdTextColor}}">{{holdWord}}</span>
+</button>
+</sc-if>
+<button type="button" onClick="{{skipIntro}}" style="position: absolute; bottom: 32px; right: 32px; min-height: 44px; padding: 0 16px; background: none; border: 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A867F; cursor: pointer">Skip intro</button>
+</div>
+</sc-if>
+
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,10,9,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid #1E1C1A">
+<nav aria-label="Main" style="padding: 0 32px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="index.html" style="font-weight: 300; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; padding: 12px 0">AR</a>
+<div style="display: flex; gap: 32px; font-size: 14px">
+<a href="about.html" class="mut" style="padding: 12px 0">About</a>
+<a href="work.html" class="mut" style="padding: 12px 0">Work</a>
+<a href="beyond-work.html" class="mut" style="padding: 12px 0">Beyond work</a>
+</div>
+</nav>
+</header>
+
+<section aria-label="Introduction" style="position: relative; height: 820px; overflow: hidden; background: #000">
+<img src="img/43efba278794fdc761c179b057d59692.png" alt="A lone figure stands still against a glowing wall as people blur past" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: grayscale(1) brightness(0.45) contrast(1.1)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,9,0.2) 0%, rgba(11,10,9,0.35) 60%, rgba(11,10,9,0.95) 100%)"></div>
+<h1 style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; padding: 0 24px; display: flex; justify-content: center; gap: clamp(140px, 15vw, 220px); font-weight: 300; font-size: clamp(16px, 2vw, 26px); letter-spacing: 0.9em; text-transform: uppercase; color: #F2F0EC"><span style="margin-right: -0.9em; opacity: {{nameOpacity}}; transition: {{nameTransition}}">Arnav</span><span style="margin-right: -0.9em; opacity: {{nameOpacity}}; transition: {{nameTransition}}">Rajani</span></h1>
+<div style="position: absolute; left: 0; right: 0; bottom: 40px; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<p style="margin: 0; max-width: 520px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; line-height: 1.2; letter-spacing: -0.01em">Industrial designer <span style="color: #9A968F">working across product, research and execution.</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="work.html" class="glass gbtn">View work <span aria-hidden="true">→</span></a><a href="beyond-work.html" class="glass gbtn">Read Beyond work</a></div>
+
+</div>
+</section>
+
+
+
+<section style="padding: 160px 32px 140px; max-width: 1376px; margin: 0 auto">
+<h2 style="margin: 0; max-width: 1000px; font-weight: 300; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -0.025em">Drawn to design early, I found my way back to it at Praan, Inc. <span style="color: #8A867F">Now an industrial designer, looking toward defence, space tech and deeptech.</span></h2>
+</section>
+
+<section aria-labelledby="nums" ref="{{bandRef}}" style="padding: 0 32px 160px; max-width: 1376px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px">
+<h2 id="nums" style="margin: 0; font-weight: 300; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.02em; line-height: 1.1">By the numbers <span style="color: #8A867F">— outcomes from the work so far.</span></h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #262422; border-left: 1px solid #262422">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="5">
+<div style="flex: 1 1 380px; box-sizing: border-box; padding: 36px 28px 30px; border-right: 1px solid #262422; border-bottom: 1px solid #262422">
+<p style="margin: 0; font-weight: 300; font-size: clamp(52px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap">{{st.shown}}<span style="font-size: 0.42em; letter-spacing: -0.01em; color: #9A968F; margin-left: 6px">{{st.unit}}</span></p>
+<p style="margin: 18px 0 0; font-size: 16px; color: #F2F0EC">{{st.label}}</p>
+<p style="margin: 4px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9A968F">{{st.src}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="sel" style="padding: 0 32px 160px; max-width: 1376px; margin: 0 auto; height: 766px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px">
+<div>
+<h2 id="sel" style="margin: 0 0 12px; font-weight: 300; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.02em; line-height: 1.1">Selected work <span style="color: #8A867F">from the last few years.</span></h2>
+<p style="margin: 0; color: #9A968F; max-width: 460px">Two projects I'm proud of, told as briefly as possible. The rest live on the Work page.</p>
+</div>
+<a href="work.html" class="glass gbtn">All work <span aria-hidden="true">↗</span></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 24px">
+<article style="border: 1px solid #262422; background: #100F0E">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px">
+<div><p style="margin: 0; font-size: 15px">HIVE Packaging</p><p style="margin: 0; font-size: 13px; color: #9A968F">Praan, Inc · 2022–2024</p></div>
+<a href="hive-packaging.html" class="mut" style="font-size: 13px; padding: 12px 0">View project ↗</a>
+</div>
+<img src="img/774a5fbe253f1e40a7e5ddf7add8c91d.jpg" alt="Kraft HIVE Floor Stand boxes" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 55%">
+<div style="display: flex; gap: 40px; padding: 20px 22px"><p style="margin: 0"><span style="display: block; font-size: 26px; font-weight: 300">40%</span><span style="font-size: 13px; color: #9A968F">Lower packaging cost</span></p><p style="margin: 0"><span style="display: block; font-size: 26px; font-weight: 300">3,000+</span><span style="font-size: 13px; color: #9A968F">Units manufactured</span></p></div>
+</article>
+<article style="border: 1px solid #262422; background: #100F0E">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px">
+<div><p style="margin: 0; font-size: 15px">Reception Table</p><p style="margin: 0; font-size: 13px; color: #9A968F">Furniture · Cybertruck-inspired</p></div>
+<a href="reception-table.html" class="mut" style="font-size: 13px; padding: 12px 0">View project ↗</a>
+</div>
+<img src="img/2151f26564f526897c89db470d03c816.jpg" alt="Black faceted reception desk render" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 60%">
+<div style="display: flex; gap: 40px; padding: 20px 22px"><p style="margin: 0"><span style="display: block; font-size: 26px; font-weight: 300">7 hours</span><span style="font-size: 13px; color: #9A968F">Start to finish, powder coating included</span></p></div>
+</article>
+</div>
+</section>
+
+
+
+
+
+<footer style="border-top: 1px solid #1E1C1A; background: #0E0D0C; padding: 56px 32px 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; margin-bottom: 96px">
+<div><p style="margin: 0 0 16px; font-size: 14px">Pages</p><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase"><a href="about.html" class="mut">About</a><a href="work.html" class="mut">Work</a><a href="beyond-work.html" class="mut">Beyond work</a></div></div>
+<div><p style="margin: 0 0 16px; font-size: 14px">Elsewhere</p><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase"><a href="#" class="mut">LinkedIn</a><br><br><br></div></div>
+<div><p style="margin: 0 0 16px; font-size: 14px">Write to me</p><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase"><a href="mailto:arnavrajani448@gmail.com" class="mut">arnavrajani448@gmail.com</a></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A968F">
+<span>© 2026 Arnav Rajani</span>
+<span style="font-family: Geist, sans-serif; font-weight: 300; letter-spacing: 0.5em; color: #F2F0EC">Arnav Rajani</span>
+<span>Based in India</span>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  smoothStart() {
+    const s = this._sm = { cur: 0, tgt: 0, raf: 0, on: false };
+    const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const root = document.scrollingElement || document.documentElement;
+    const maxY = () => root.scrollHeight - window.innerHeight;
+    const tick = () => {
+      s.cur += (s.tgt - s.cur) * 0.1;
+      if (Math.abs(s.tgt - s.cur) < 0.5) { s.cur = s.tgt; s.on = false; s.raf = 0; }
+      window.scrollTo(0, s.cur);
+      if (s.on) s.raf = requestAnimationFrame(tick);
+    };
+    this._smWheel = (e) => {
+      if ((mq && mq.matches) || e.ctrlKey || maxY() <= 1) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (!s.on) { s.cur = window.scrollY; s.tgt = window.scrollY; }
+      const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      s.tgt = Math.max(0, Math.min(maxY(), s.tgt + d));
+      s.on = true;
+      if (!s.raf) s.raf = requestAnimationFrame(tick);
+    };
+    this._smStop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; s.on = false; };
+    this._smMq = () => { if (mq && mq.matches) this._smStop(); };
+    window.addEventListener('wheel', this._smWheel, { passive: false });
+    window.addEventListener('mousedown', this._smStop);
+    window.addEventListener('touchstart', this._smStop, { passive: true });
+    if (mq && mq.addEventListener) mq.addEventListener('change', this._smMq);
+    this._smMqRef = mq;
+  }
+  smoothEnd() {
+    if (!this._sm) return;
+    this._smStop();
+    window.removeEventListener('wheel', this._smWheel);
+    window.removeEventListener('mousedown', this._smStop);
+    window.removeEventListener('touchstart', this._smStop);
+    if (this._smMqRef && this._smMqRef.removeEventListener) this._smMqRef.removeEventListener('change', this._smMq);
+  }
+
+  constructor(props) {
+    super(props);
+    this.state = { t: 1, intro: 'off', load: 0, hold: 0, holding: false };
+    this.bandRef = (el) => { this.band = el; };
+  }
+  introBegin() {
+    // Only on the real page: on the canvas the frame shows the whole page and nothing scrolls.
+    const root = document.scrollingElement || document.documentElement;
+    if (root.scrollHeight <= window.innerHeight + 40) return;
+    this.reduce = !!(this.mq && this.mq.matches);
+    this._prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    if (this.reduce) { this.setState({ intro: 'hold', load: 1 }); return; }
+    this.setState({ intro: 'loading', load: 0 });
+    const t0 = performance.now(), dur = 1700;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      this.setState({ load: 1 - Math.pow(1 - p, 2) });
+      if (p < 1) this.introRaf = requestAnimationFrame(step);
+      else this._t1 = setTimeout(() => this.setState({ intro: 'hold' }), 350);
+    };
+    this.introRaf = requestAnimationFrame(step);
+  }
+  holdLoop() {
+    let last = performance.now();
+    const step = (now) => {
+      const dt = now - last; last = now;
+      let h = this.state.hold + (this.state.holding ? dt / 1500 : -dt / 500);
+      h = Math.max(0, Math.min(1, h));
+      this.setState({ hold: h });
+      if (h >= 1) { this.holdRaf = 0; this.introReveal(); return; }
+      if (h <= 0 && !this.state.holding) { this.holdRaf = 0; return; }
+      this.holdRaf = requestAnimationFrame(step);
+    };
+    if (!this.holdRaf) this.holdRaf = requestAnimationFrame(step);
+  }
+  introReveal() {
+    if (this.state.intro === 'reveal' || this.state.intro === 'off') return;
+    if (this.holdRaf) cancelAnimationFrame(this.holdRaf);
+    this.setState({ intro: 'reveal', holding: false, hold: 1 });
+    const done = () => {
+      document.documentElement.style.overflow = this._prevOverflow || '';
+      this.setState({ intro: 'off' });
+    };
+    this._t2 = setTimeout(done, this.reduce ? 0 : 2600);
+  }
+  introEnd() {
+    if (this.introRaf) cancelAnimationFrame(this.introRaf);
+    if (this.holdRaf) cancelAnimationFrame(this.holdRaf);
+    clearTimeout(this._t1); clearTimeout(this._t2);
+    if (this.state.intro !== 'off') document.documentElement.style.overflow = this._prevOverflow || '';
+  }
+  componentDidMount() {
+    this.smoothStart();
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onMq = () => { if (this.mq && this.mq.matches) { this.stop(); this.setState({ t: 1 }); } };
+    this.introBegin();
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    if ((this.mq && this.mq.matches) || !this.band || !('IntersectionObserver' in window)) return;
+    this.setState({ t: 0 });
+    this.io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { this.io.disconnect(); this.play(); }
+    }, { threshold: 0.35 });
+    this.io.observe(this.band);
+  }
+  play() {
+    const start = performance.now(), dur = 1800;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      this.setState({ t: 1 - Math.pow(1 - p, 3) });
+      if (p < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  stop() { if (this.raf) cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { this.introEnd(); this.smoothEnd(); this.stop(); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); }
+  renderVals() {
+    const st = this.state, phase = st.intro, reduce = !!this.reduce;
+    const revealing = phase === 'reveal';
+    const holdStart = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (phase !== 'hold') return;
+      if (reduce) { this.introReveal(); return; }
+      this.setState({ holding: true }); this.holdLoop();
+    };
+    const holdEnd = () => { if (this.state.holding) this.setState({ holding: false }); };
+    const intro = {
+      introOn: phase !== 'off',
+      loading: phase === 'loading',
+      holdReady: phase === 'hold',
+      loadWidth: Math.round(st.load * 100) + '%',
+      loadPct: String(Math.round(st.load * 100)).padStart(3, '0'),
+      ringOffset: (389.6 * (1 - st.hold)).toFixed(1),
+      holdScale: (1 + st.hold * 0.12).toFixed(3),
+      holdWord: reduce ? 'Click to enter' : 'Hold to enter',
+      holdWidth: Math.round(st.hold * 100) + '%',
+      holdTextColor: st.hold > 0 ? '#F2F0EC' : '#9A968F',
+      introNameOpacity: (0.8 + 0.2 * st.hold).toFixed(3),
+      holdHint: reduce ? 'Click to enter' : 'Click and hold to enter',
+      holdLabel: reduce ? 'Enter the site' : 'Press and hold to enter the site',
+      introOpacity: revealing ? 0 : 1,
+      introTransition: revealing && !reduce ? 'opacity 2.4s cubic-bezier(0.45, 0, 0.2, 1)' : 'none',
+      introPointer: revealing ? 'none' : 'auto',
+      nameOpacity: phase === 'off' || revealing ? 1 : 0,
+      nameTransition: revealing && !reduce ? 'opacity 1.6s ease 1.1s' : 'none',
+      holdStart, holdEnd,
+      holdKeyDown: (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) holdStart(e); },
+      holdKeyUp: (e) => { if (e.key === ' ' || e.key === 'Enter') holdEnd(); },
+      noMenu: (e) => e.preventDefault(),
+      skipIntro: () => { this.reduce = true; this.introReveal(); },
+    };
+    const t = this.state.t;
+    const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+    const stats = [
+      { to: 75, unit: '%', label: 'Lower operational spend', src: 'Lean and liquid' },
+      { to: 40, unit: '%', label: 'Lower packaging cost, same finish', src: 'HIVE Packaging' },
+      { to: 100, unit: '+', label: 'Sites scouted across Mumbai in two months', src: '100 Sites, One Build' },
+      { to: 10000, unit: 'sq ft', label: 'Built for under a tenth of the expected cost', src: '100 Sites, One Build' },
+      { to: 10, unit: 'rigs', label: 'Thermal test rigs across two spaces', src: 'Designing for extremes' },
+    ].map((x) => ({ ...x, shown: fmt(x.to * t) }));
+    return { accent: this.props.accent ?? '#3DDC84', stats, bandRef: this.bandRef, ...intro };
+  }
+}
+dcBoot(Component, {"accent": "#3DDC84"});
+</script>
+</body>
+</html>
