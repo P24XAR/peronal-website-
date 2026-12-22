@@ -12,8 +12,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0A09'/%3E%3Ctext x='32' y='41' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='300' letter-spacing='3' fill='%23F2F0EC' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Pinyon+Script&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Mrs+Saint+Delafield&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
+.sig{position:relative;display:inline-block}
+.sig svg{position:absolute;overflow:visible;pointer-events:none}
+.sig path{fill:none;stroke:#F2F0EC;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.sig-lead{left:-52%;width:56%;top:8%;height:62%}
+.sig-under{left:42%;width:72%;bottom:2%;height:22%}
+.sig-txt{display:inline-block;padding:0 .08em}
+.sig.go .sig-lead path{stroke-dashoffset:1;animation:sigdraw .9s cubic-bezier(.6,0,.3,1) forwards}
+.sig.go .sig-txt{clip-path:inset(0 100% 0 0);animation:sigwipe 1.5s cubic-bezier(.5,0,.3,1) .75s forwards}
+.sig.go .sig-under path{stroke-dashoffset:1;animation:sigdraw .7s cubic-bezier(.5,0,.3,1) 2.1s forwards}
+@keyframes sigdraw{to{stroke-dashoffset:0}}
+@keyframes sigwipe{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.sig.go *{animation:none!important;clip-path:none!important;stroke-dashoffset:0!important}}
+
 .orbit{position:relative;height:clamp(380px,48vw,640px);overflow:hidden;perspective:1800px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .orbit:active{cursor:grabbing}
 .orbit .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
@@ -48,7 +61,7 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 <div style="width: 100%; background: #0B0A09; color: #F2F0EC; font-family: Geist, Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; font-weight: 400">
 <sc-if value="{{introOn}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="Intro" style="position: fixed; inset: 0; z-index: 50; background: #030303; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: {{introOpacity}}; transition: {{introTransition}}; pointer-events: {{introPointer}}">
-<p style="margin: 0 0 40px; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.2; color: #D8D4CD; white-space: nowrap; opacity: {{introNameOpacity}}">Arnav Rajani</p>
+<p style="margin: 0 0 40px; font-family: 'Mrs Saint Delafield', 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(48px, 6vw, 80px); line-height: 1.2; color: #D8D4CD; white-space: nowrap; opacity: {{introNameOpacity}}">Arnav Rajani</p>
 <sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div aria-hidden="true" style="width: 240px; height: 1px; background: #262422; overflow: hidden"><div style="width: {{loadWidth}}; height: 1px; background: #F2F0EC"></div></div>
@@ -68,7 +81,7 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(11,10,9,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid #1E1C1A">
 <nav aria-label="Main" style="padding: 0 32px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
-<a href="index.html" style="font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0.02em; padding: 8px 0">AR</a>
+<a href="index.html" style="font-family: 'Mrs Saint Delafield', 'Pinyon Script', cursive; font-weight: 400; font-size: 38px; line-height: 1; letter-spacing: 0; padding: 6px 0 2px">AR</a>
 <div style="display: flex; gap: 32px; font-size: 14px">
 <a href="about.html" class="mut" style="padding: 12px 0">About</a>
 <a href="work.html" class="mut" style="padding: 12px 0">Work</a>
@@ -80,7 +93,7 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 <section aria-label="Introduction" style="position: relative; height: 820px; overflow: hidden; background: #000">
 <div id="heroBg" data-dc-keep aria-hidden="true" style="position: absolute; inset: 0; background: #050504"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,9,0.2) 0%, rgba(11,10,9,0.35) 60%, rgba(11,10,9,0.95) 100%)"></div>
-<h1 style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-55%); margin: 0; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.28em; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(64px, 10vw, 168px); line-height: 1.1; letter-spacing: 0; color: #F2F0EC; text-shadow: 0 2px 30px rgba(0,0,0,0.35)"><span style="opacity: {{nameOpacity}}; transition: {{nameTransition}}">Arnav</span><span style="opacity: {{nameOpacity}}; transition: {{nameTransition}}">Rajani</span></h1>
+<h1 aria-label="Arnav Rajani" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-55%); margin: 0; padding: 0 24px; display: flex; justify-content: center; font-family: 'Mrs Saint Delafield', 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(64px, 12vw, 200px); line-height: 1.2; letter-spacing: 0; white-space: nowrap; color: #F2F0EC; opacity: {{nameOpacity}}; transition: {{nameTransition}}"><span id="sig" class="sig" data-dc-keep aria-hidden="true"><svg class="sig-lead" viewBox="0 0 1000 300" preserveAspectRatio="none"><path pathLength="1" d="M0,232 C180,170 420,92 640,84 C800,78 905,118 870,176 C850,210 930,196 1000,150" /></svg><span class="sig-txt">Arnav Rajani</span><svg class="sig-under" viewBox="0 0 1000 120" preserveAspectRatio="none"><path pathLength="1" d="M0,70 C260,40 560,30 1000,8" /></svg></span></h1>
 <div style="position: absolute; left: 0; right: 0; bottom: 40px; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <p style="margin: 0; max-width: 520px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; line-height: 1.2; letter-spacing: -0.01em">Industrial designer <span style="color: #9A968F">working across product, research and execution.</span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="work.html" class="glass gbtn">View work <span aria-hidden="true">→</span></a><a href="beyond-work.html" class="glass gbtn">Read Beyond work</a></div>
@@ -155,7 +168,7 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A968F">
 <span>© 2026 Arnav Rajani</span>
-<span style="font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 28px; line-height: 1; letter-spacing: 0; text-transform: none; color: #F2F0EC">Arnav Rajani</span>
+<span style="font-family: 'Mrs Saint Delafield', 'Pinyon Script', cursive; font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: 0; text-transform: none; color: #F2F0EC">Arnav Rajani</span>
 <span>Based in India</span>
 </div>
 </footer>

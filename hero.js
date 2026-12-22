@@ -29,5 +29,15 @@
     });
     sec.addEventListener('pointerleave', function () { par.style.transform = ''; });
   }
+
+  (function signWhenVisible() {
+    var sig = document.getElementById('sig');
+    if (!sig) return setTimeout(signWhenVisible, 120);
+    var h1 = sig.closest('h1');
+    (function check() {
+      if (h1 && parseFloat(getComputedStyle(h1).opacity) > 0.6) { setTimeout(function () { sig.classList.add('go'); }, 150); }
+      else setTimeout(check, 100);
+    })();
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
