@@ -67,6 +67,7 @@
       if (!l) { parent.appendChild(f); bindTree(f); continue; }
       if (l.nodeType !== f.nodeType || (l.nodeType === 1 && l.tagName !== f.tagName)) { parent.replaceChild(f, l); bindTree(f); continue; }
       if (l.nodeType === 3) { if (l.nodeValue !== f.nodeValue) l.nodeValue = f.nodeValue; continue; }
+      if (l.nodeType === 1 && l.hasAttribute('data-dc-keep')) continue;
       var la = l.attributes, fa = f.attributes, k;
       for (k = la.length - 1; k >= 0; k--) if (!f.hasAttribute(la[k].name)) l.removeAttribute(la[k].name);
       for (k = 0; k < fa.length; k++) if (l.getAttribute(fa[k].name) !== fa[k].value) l.setAttribute(fa[k].name, fa[k].value);

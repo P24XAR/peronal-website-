@@ -14,6 +14,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
+.orbit{position:relative;height:clamp(380px,48vw,640px);overflow:hidden;perspective:1800px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.orbit:active{cursor:grabbing}
+.orbit .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.orbit .card{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;background:#1A1817;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.orbit .card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.orbit .card a{position:absolute;inset:0}
+.orbit .lbl{position:absolute;left:10px;bottom:10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#F2F0EC;background:rgba(11,10,9,.72);padding:5px 7px;border-radius:3px;opacity:0;transition:opacity .3s}
+.orbit .card:hover .lbl,.orbit .card a:focus-visible+.lbl{opacity:1}
+.orbit .hint{position:absolute;bottom:20px;width:100%;text-align:center;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;color:#8A867F;text-transform:uppercase;pointer-events:none}
+
 body{margin:0;background:#0B0A09}
 a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 .mut{color:#9A968F}.mut:hover{color:#F2F0EC}
@@ -99,6 +109,12 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 </div>
 </section>
 
+<section aria-labelledby="orb" style="padding: 0 0 120px">
+<div style="padding: 0 32px; max-width: 1376px; margin: 0 auto 8px">
+<h2 id="orb" style="margin: 0; font-weight: 300; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.02em; line-height: 1.1">Things I've made <span style="color: #8A867F">— drag to spin, tap to open.</span></h2>
+</div>
+<div class="orbit" id="orbit" data-dc-keep aria-label="Project gallery"><div class="ring" id="ring"></div><div class="hint" aria-hidden="true">← Drag →</div></div>
+</section>
 <section aria-labelledby="sel" style="padding: 0 32px 160px; max-width: 1376px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px">
 <div>
@@ -312,6 +328,7 @@ class Component extends DCLogic {
 }
 dcBoot(Component, {"accent": "#3DDC84"});
 </script>
+<script src="orbit.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47082e41021a4205883ee9beed1c83a0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
