@@ -1,33 +1,59 @@
 (function () {
-  var CSS = [
-    '.hg{position:absolute;inset:0;overflow:hidden;background:#060505}',
-    '.hg-blur{position:absolute;inset:-20%;filter:blur(70px) saturate(115%);transform:translateZ(0)}',
-    '.hg b{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;will-change:transform}',
-    '.hg .b1{width:70%;height:38%;left:-5%;top:30%;background:radial-gradient(closest-side,rgba(214,96,48,.85),rgba(214,96,48,0));animation:hg1 22s ease-in-out infinite alternate}',
-    '.hg .b2{width:65%;height:34%;left:40%;top:18%;background:radial-gradient(closest-side,rgba(64,92,150,.8),rgba(64,92,150,0));animation:hg2 27s ease-in-out infinite alternate}',
-    '.hg .b3{width:55%;height:28%;left:25%;top:55%;background:radial-gradient(closest-side,rgba(242,226,204,.42),rgba(242,226,204,0));animation:hg3 19s ease-in-out infinite alternate}',
-    '.hg .b4{width:50%;height:30%;left:55%;top:58%;background:radial-gradient(closest-side,rgba(150,56,40,.7),rgba(150,56,40,0));animation:hg4 31s ease-in-out infinite alternate}',
-    '@keyframes hg1{0%{transform:translate(0,0) scale(1.4,.8)}50%{transform:translate(28%,-6%) scale(1.9,.7)}100%{transform:translate(10%,8%) scale(1.5,.9)}}',
-    '@keyframes hg2{0%{transform:translate(0,0) scale(1.5,.8)}50%{transform:translate(-30%,10%) scale(2,.65)}100%{transform:translate(-12%,-4%) scale(1.6,.85)}}',
-    '@keyframes hg3{0%{transform:translate(0,0) scale(1.6,.6)}50%{transform:translate(22%,-14%) scale(2.2,.55)}100%{transform:translate(-18%,4%) scale(1.7,.7)}}',
-    '@keyframes hg4{0%{transform:translate(0,0) scale(1.3,.8)}50%{transform:translate(-26%,-10%) scale(1.8,.7)}100%{transform:translate(-8%,6%) scale(1.4,.9)}}',
-    '.hg-grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'220\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.85\' numOctaves=\'2\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")}',
-    '.hg-par{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}',
-    '@media (prefers-reduced-motion:reduce){.hg b{animation:none!important}.hg-par{transition:none}}'
-  ].join('\n');
+  var CSS = '.hw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,1000px);aspect-ratio:16/9;max-height:62vh}.hw canvas{width:100%;height:100%;display:block}@media (max-width:640px){.hw{width:90vw;aspect-ratio:4/5;max-height:60vh}}';
+  var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var FS = 'precision highp float;uniform vec2 R;uniform float T;'+
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+  'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}'+
+  'float scene(vec2 u,float t){'+
+  ' vec2 w=vec2(fb(u*1.3+vec2(t*.07,0.)),fb(u*1.3+vec2(4.,t*.05)));'+
+  ' float f=fb(u*vec2(1.4,1.1)+w*1.6+vec2(-t*.12,t*.03));'+
+  ' float band=sin((u.x*1.1-u.y*.9)*5.5+t*.6+w.x*3.)*.5+.5;'+   // drifting diagonal strokes, like the reference
+  ' float ph=smoothstep(.0,1.,sin(t*.21)*.5+.5);'+
+  ' float v=mix(f,band*.8+f*.35,ph);'+
+  ' return smoothstep(.38,.66,v);}'+
+  'void main(){vec2 uv=gl_FragCoord.xy/R;float t=T;'+
+  ' float rows=R.y/3.;float row=floor(uv.y*rows);'+
+  ' float tick=floor(t*14.);'+
+  ' float burst=smoothstep(.55,1.,n(vec2(t*.9,3.)));'+                     // glitch comes in waves
+  ' float blk=floor(uv.y*14.+h(vec2(tick,1.))*3.);'+
+  ' float sh=(h(vec2(row,tick))-.5)*.012+(h(vec2(blk,tick))-.5)*.09*burst*step(.55,h(vec2(blk,tick+7.)));'+
+  ' vec2 u=uv; u.x+=sh;'+
+  ' float px=mix(1e4,80.,burst*step(.7,h(vec2(blk,tick+3.))));'+            // some bands pixelate sideways
+  ' u.x=floor(u.x*px)/px;'+
+  ' vec2 a=vec2(R.x/R.y,1.);'+
+  ' float c=0.;for(int k=0;k<6;k++){float o=(float(k)/5.-.5)*(.05+.06*burst);c+=scene((u+vec2(o,0.))*a,t);}c/=6.;'+   // horizontal smear
+  ' c=pow(c,1.15)*.92;'+
+  ' c*=.88+.12*step(1.,mod(gl_FragCoord.y,3.));'+                              // scan lines
+  ' c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.13;'+                              // grain
+  ' float edge=step(0.,u.x+sh*.0)*step(u.x,1.)*step(0.,uv.x+sh*3.)*step(uv.x+sh*3.,1.);'+  // ragged left/right edges
+  ' c*=edge;'+
+  ' gl_FragColor=vec4(vec3(c*.93,c*.92,c*.9),1.);}';
   function start() {
     var host = document.getElementById('heroBg');
     if (!host) return setTimeout(start, 100);
     if (host.firstChild) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    host.innerHTML = '<div class="hg"><div class="hg-par"><div class="hg-blur"><b class="b1"></b><b class="b2"></b><b class="b3"></b><b class="b4"></b></div></div><div class="hg-grain"></div></div>';
-    var par = host.querySelector('.hg-par'), sec = host.parentNode;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    sec.addEventListener('pointermove', function (e) {
-      var r = host.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-      par.style.transform = 'translate(' + (dx * 60).toFixed(1) + 'px,' + (dy * 30).toFixed(1) + 'px)';
-    });
-    sec.addEventListener('pointerleave', function () { par.style.transform = ''; });
+    host.style.background = '#000';
+    host.innerHTML = '<div class="hw"><canvas></canvas></div>';
+    var cv = host.querySelector('canvas'), gl = cv.getContext('webgl', { antialias: false });
+    if (!gl) return;
+    function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T');
+    function size() { var r = cv.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); gl.viewport(0, 0, cv.width, cv.height); }
+    size(); window.addEventListener('resize', size);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, vis = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(host);
+    function f(ms) {
+      if (vis && !document.hidden) { gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, reduce ? 8 : ms / 1000 + 8); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      if (!reduce) requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
   }
 
 

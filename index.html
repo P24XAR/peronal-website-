@@ -45,6 +45,18 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 .gbtn:hover{background:linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0.09));color:#FFFFFF}
 @media (prefers-reduced-motion: reduce){.gbtn{transition:none}}
 @media (prefers-reduced-motion: reduce){.lens,.zoom>[data-picture-slot],.tile>[data-picture-slot]{transition:none}.pan:hover .zoom>[data-picture-slot],.tile:hover>[data-picture-slot]{transform:none}}
+.bh{position:relative;height:clamp(420px,52vw,640px);overflow:hidden;background:#000;outline:none;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.bh:active{cursor:grabbing}
+.bh-track{position:absolute;left:50%;top:46%;width:0;height:0}
+.bh-s{position:absolute;left:0;top:0;overflow:hidden;background:#1a1817;will-change:transform;-webkit-tap-highlight-color:transparent}
+.bh-s img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.bh-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bh-gl .bh-t{}
+.bh-t{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#F2F0EC;opacity:0;transform:translateY(6px)}
+.bh-t.in{animation:bht .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bht{from{opacity:0;transform:translateY(6px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){.bh-t.in{animation:none;opacity:1;transform:none}}
+#bh canvas~.bh-t{left:0;top:0;right:auto;bottom:auto;white-space:nowrap;opacity:0;animation:none;will-change:transform,filter}
 </style>
 </head>
 <body>
@@ -85,7 +97,7 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 <section aria-label="Introduction" style="position: relative; height: 820px; overflow: hidden; background: #000">
 <div id="heroBg" data-dc-keep aria-hidden="true" style="position: absolute; inset: 0; background: #050504"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,9,0.2) 0%, rgba(11,10,9,0.35) 60%, rgba(11,10,9,0.95) 100%)"></div>
-<h1 aria-label="Arnav Rajani" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; padding: 0 24px; display: flex; flex-direction: column; align-items: center; gap: 0; font-weight: 300; opacity: {{nameOpacity}}; transition: {{nameTransition}}"><span id="sig" data-dc-keep aria-hidden="true" style="display: block; line-height: 0"><svg class="arm" viewBox="30 85 400 460" style="height: min(30vh, 250px); width: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(255,240,220,0.18))"><path d="M390,293 C300,333 150,401 49,446" stroke-width="2.2"/><path d="M49,446 C38,449 39,436 60,418 C110,372 190,300 258,287 C284,282 293,302 294,334 C295,372 292,404 291,430" stroke-width="4.6"/><path d="M291,430 L355,101" stroke-width="3.6"/><path d="M355,101 L362,530" stroke-width="4.4"/><path d="M388,317 L390,290 C394,281 406,279 413,286" stroke-width="3.6"/></svg><span class="arm-name">Arnav Rajani</span></span></h1>
+<h1 aria-label="Arnav Rajani" style="mix-blend-mode: difference; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; padding: 0 24px; display: flex; flex-direction: column; align-items: center; gap: 0; font-weight: 300; opacity: {{nameOpacity}}; transition: {{nameTransition}}"><span id="sig" data-dc-keep aria-hidden="true" style="display: block; line-height: 0"><svg class="arm" viewBox="30 85 400 460" style="height: min(30vh, 250px); width: auto; overflow: visible; "><path d="M390,293 C300,333 150,401 49,446" stroke-width="2.2"/><path d="M49,446 C38,449 39,436 60,418 C110,372 190,300 258,287 C284,282 293,302 294,334 C295,372 292,404 291,430" stroke-width="4.6"/><path d="M291,430 L355,101" stroke-width="3.6"/><path d="M355,101 L362,530" stroke-width="4.4"/><path d="M388,317 L390,290 C394,281 406,279 413,286" stroke-width="3.6"/></svg><span class="arm-name">Arnav Rajani</span></span></h1>
 <div style="position: absolute; left: 0; right: 0; bottom: 40px; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <p style="margin: 0; max-width: 520px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; line-height: 1.2; letter-spacing: -0.01em">Industrial designer <span style="color: #9A968F">working across product, research and execution.</span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="work.html" class="glass gbtn">View work <span aria-hidden="true">→</span></a><a href="beyond-work.html" class="glass gbtn">Read Beyond work</a></div>
@@ -116,9 +128,9 @@ a{color:#F2F0EC;text-decoration:none}a:hover{color:#FFFFFF}
 
 <section aria-labelledby="orb" style="padding: 0 0 120px">
 <div style="padding: 0 32px; max-width: 1376px; margin: 0 auto 8px">
-<h2 id="orb" style="margin: 0; font-weight: 300; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.02em; line-height: 1.1">Things I've made <span style="color: #8A867F">— drag to spin, tap to open.</span></h2>
+<h2 id="orb" style="margin: 0; font-weight: 300; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.02em; line-height: 1.1">Things I've made <span style="color: #8A867F">— drag, or tap to open.</span></h2>
 </div>
-<div class="orbit" id="orbit" data-dc-keep aria-label="Project gallery"><div class="ring" id="ring"></div><div class="hint" aria-hidden="true">← Drag →</div></div>
+<div class="bh" id="bh" data-dc-keep tabindex="0" aria-label="Project gallery. Use arrow keys to move, Enter to open."></div>
 </section>
 <section aria-labelledby="sel" style="padding: 0 32px 160px; max-width: 1376px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px">
@@ -333,7 +345,7 @@ class Component extends DCLogic {
 }
 dcBoot(Component, {"accent": "#3DDC84"});
 </script>
-<script src="orbit.js"></script>
+<script src="bhgl.js"></script>
 <script src="hero.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47082e41021a4205883ee9beed1c83a0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
