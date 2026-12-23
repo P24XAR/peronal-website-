@@ -8,7 +8,7 @@
     ['67603277e65a8383d21797e7b3b273d9.jpg', 'DZNS HQ', 'dzns-hq.html']
   ];
   var ASP = 1.85, GAP = 0.42, S = ASP + GAP, T = 2.1, FAST = 0.2;
-  function fallback() { var s = document.createElement('script'); s.src = 'bh.js'; document.body.appendChild(s); }
+  function fallback() { var s = document.createElement('script'); s.src = 'bh.js?v=2'; document.body.appendChild(s); }
 
   // screen |x| (in pill heights) -> source |x|, and vertical magnification; must match the shader
   function lens(a, sp) {

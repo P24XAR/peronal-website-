@@ -37,16 +37,16 @@
     host.style.background = '#000';
     host.innerHTML = '<div class="hw"><canvas></canvas></div>';
     var cv = host.querySelector('canvas'), gl = cv.getContext('webgl', { antialias: false });
-    if (!gl) {
+    function noGL() {
       var fb = document.createElement('style');
       fb.textContent = '.hw-fb{position:absolute;inset:0;overflow:hidden;background:#0d0d0c}.hw-fb i{position:absolute;border-radius:50%;filter:blur(38px);background:#d8d6d2;opacity:.75;animation:hwf 14s ease-in-out infinite alternate}.hw-fb i:nth-child(1){width:55%;height:70%;left:-5%;top:10%}.hw-fb i:nth-child(2){width:40%;height:55%;left:55%;top:30%;opacity:.5;animation-duration:19s;animation-direction:alternate-reverse}.hw-fb i:nth-child(3){width:30%;height:40%;left:30%;top:-10%;opacity:.35;animation-duration:11s}.hw-fb:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}@keyframes hwf{to{transform:translate(18%,-8%) scale(1.25,.85)}}@media (prefers-reduced-motion:reduce){.hw-fb i{animation:none}}';
       document.head.appendChild(fb);
       cv.outerHTML = '<div class="hw-fb"><i></i><i></i><i></i></div>';
-      return;
     }
+    if (!gl) return noGL();
     function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; }
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return noGL();
     gl.useProgram(pr);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
