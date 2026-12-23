@@ -30,5 +30,21 @@
     sec.addEventListener('pointerleave', function () { par.style.transform = ''; });
   }
 
+
+  (function drawMark() {
+    var sig = document.getElementById('sig');
+    if (!sig) return setTimeout(drawMark, 100);
+    var h1 = sig.closest('h1'), paths = sig.querySelectorAll('path'), name = sig.querySelector('.arm-name');
+    var seq = [[.26, 'cubic-bezier(.5,0,.6,1)'], [.36, 'cubic-bezier(.3,0,.5,1)'], [.11, 'cubic-bezier(.6,0,.4,1)'], [.15, 'cubic-bezier(.5,0,.3,1)'], [.17, 'ease-out']];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    paths.forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L; });
+    if (reduce) { sig.classList.add('done'); return; }
+    (function check() {
+      if (parseFloat(getComputedStyle(h1).opacity) < 0.6) return setTimeout(check, 80);
+      var t = 0.1;
+      paths.forEach(function (p, i) { p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset ' + seq[i][0] + 's ' + seq[i][1] + ' ' + t + 's'; p.style.strokeDashoffset = 0; t += seq[i][0] - 0.01; });
+      setTimeout(function () { sig.classList.add('done'); }, t * 1000);
+    })();
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
